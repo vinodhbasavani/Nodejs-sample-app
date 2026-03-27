@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>System Info</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 2rem 2.5rem;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: 1.3rem;
+      color: #58a6ff;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 0.75rem;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid #21262d;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #8b949e; font-size: 0.85rem; }
+    .value { color: #e6edf3; font-size: 0.9rem; font-weight: bold; }
+    .badge {
+      background: #1f6feb;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+    }
+    .badge.warn { background: #d29922; }
+    .badge.danger { background: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>&#9881; System Info</h1>
+    <div class="row">
+      <span class="label">Hostname</span>
+      <span class="value">{{hostname}}</span>
+    </div>
+    <div class="row">
+      <span class="label">Platform</span>
+      <span class="value">{{platform}}</span>
+    </div>
+    <div class="row">
+      <span class="label">CPU Cores</span>
+      <span class="value">{{cpuCores}}</span>
+    </div>
+    <div class="row">
+      <span class="label">CPU Usage</span>
+      <span class="badge {{cpuBadgeClass}}">{{cpuUsage}}%</span>
+    </div>
+    <div class="row">
+      <span class="label">Memory Total</span>
+      <span class="value">{{memTotal}}</span>
+    </div>
+    <div class="row">
+      <span class="label">Memory Used</span>
+      <span class="value">{{memUsed}}</span>
+    </div>
+    <div class="row">
+      <span class="label">Memory Free</span>
+      <span class="value">{{memFree}}</span>
+    </div>
+    <div class="row">
+      <span class="label">Memory Usage</span>
+      <span class="badge {{memBadgeClass}}">{{memUsagePercent}}</span>
+    </div>
+    <div class="row">
+      <span class="label">Node.js Version</span>
+      <span class="value">{{nodeVersion}}</span>
+    </div>
+    <div class="row">
+      <span class="label">Uptime</span>
+      <span class="value">{{uptime}}s</span>
+    </div>
+  </div>
+</body>
+</html>
