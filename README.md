@@ -16,6 +16,8 @@ A lightweight Node.js HTTP server that displays real-time system information —
 ├── views/
 │   └── index.html    # HTML template with {{placeholder}} tokens
 ├── .env              # Environment variables (PORT, etc.)
+├── Dockerfile
+├── .dockerignore
 ├── package.json
 └── README.md
 ```
@@ -48,6 +50,28 @@ Or pass it inline:
 ```bash
 PORT=8080 node index.js
 ```
+
+## Docker
+
+### Build the image
+
+```bash
+docker build -t node-sample-app .
+```
+
+### Run the container
+
+```bash
+docker run -p 3000:3000 node-sample-app
+```
+
+To use a custom port, override `PORT` at runtime with `-e`. The `-p` mapping must match the value you pass:
+
+```bash
+docker run -e PORT=8080 -p 8080:8080 node-sample-app
+```
+
+> **Note:** `EXPOSE 3000` in the Dockerfile is just documentation. The app always binds to whatever `PORT` is set to at runtime via `-e PORT`.
 
 ## Endpoints
 
